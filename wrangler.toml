@@ -1,0 +1,8 @@
+name = "mifa-online-table"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mifa-online-table"
+database_id = "e3b9b1b0-083c-4a80-9678-78946fc8c52d"
