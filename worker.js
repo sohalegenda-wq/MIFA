@@ -2,81 +2,77 @@ import { scoreDeltaForEvent } from './src/match-events.js';
 const HTML = String.raw`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c8ff00"><title>MIFA — Онлайн таблица</title>
 <style>
-:root{--green:#c8ff00;--ink:#171717;--secondary:#868686;--line:#e8e8e8;--bg:#fff}
+:root{--green:#c8ff00;--ink:#1d1d1f;--muted:#86868b;--line:#e5e5e7}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit}button{cursor:pointer;border:0}
-.top{background:#fff;border-bottom:1px solid var(--line);padding:13px 20px}
-.brand{display:flex;align-items:center;gap:10px;max-width:980px;margin:auto}
-.crest{width:36px;height:36px;flex:none}
-.brand b{display:block;font-size:16px;font-weight:700;letter-spacing:-.35px}
-.brand span{font-size:10px;letter-spacing:1.1px;color:var(--secondary)}
-.brand .adminbadge{margin-left:auto;background:#f4f4f4;color:#666;padding:6px 9px;border-radius:20px;font-size:9px;letter-spacing:.3px}
-.wrap{max-width:980px;margin:auto;padding:24px 20px}
-.welcome{display:flex;justify-content:space-between;align-items:center;margin:4px 0 20px}
-.welcome h1{font-size:28px;letter-spacing:-1.1px;font-weight:700;margin:0}
-.welcome p{margin:5px 0 0;color:var(--secondary);font-size:13px}
-.pill{background:#f4f4f4;color:#555;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:600}
-.tabs{display:flex;gap:3px;overflow:auto;padding:0 0 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
-.tabs button{white-space:nowrap;padding:9px 13px;border-radius:8px;background:transparent;color:#777;font-size:13px;font-weight:500}
-.tabs button.active{background:#f1f1f1;color:#171717;font-weight:650}
-.grid{display:flex;gap:34px;padding:17px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.stat{background:transparent;border:0;border-radius:0;padding:0;min-width:80px}
-.stat small{color:var(--secondary);font-size:11px}
-.stat strong{display:block;font-size:23px;font-weight:650;margin-top:4px;letter-spacing:-.7px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:12px}
-.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
-.panelhead h2{font-size:16px;font-weight:650;letter-spacing:-.3px;margin:0}
-.btn{background:var(--green);color:#171717;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:650}
-.btn.dark{background:#171717;color:#fff}.btn.ghost{background:#f2f2f2;color:#333}
-.muted{color:var(--secondary)}
-.match{border:1px solid var(--line);border-radius:11px;padding:14px;margin:9px 0}
-.matchtop{display:flex;justify-content:space-between;color:var(--secondary);font-size:11px;margin-bottom:13px}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;max-width:920px;margin:auto}
+.crest{width:34px;height:34px;flex:none}
+.brand b{display:block;font-size:16px;font-weight:700;letter-spacing:-.4px}
+.brand span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.brand .adminbadge{margin-left:auto;background:#f5f5f7;color:#6e6e73;padding:6px 9px;border-radius:20px;font-size:9px;letter-spacing:.2px}
+.season{font-size:11px;color:var(--muted);margin-left:8px}
+.wrap{max-width:920px;margin:auto;padding:20px}
+.tabs{display:flex;gap:18px;overflow:auto;padding:0 0 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{white-space:nowrap;padding:9px 0;background:transparent;color:var(--muted);font-size:13px}
+.tabs button.active{color:var(--ink);font-weight:650;border-bottom:2px solid var(--green)}
+.grid{display:flex;gap:30px;padding:18px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.stat{padding:0;min-width:72px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:22px;font-weight:650;margin-top:4px;letter-spacing:-.6px}
+.panel{background:#fff;border:0;border-radius:0;padding:0;margin:0 0 24px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.panelhead h2{font-size:17px;font-weight:650;letter-spacing:-.35px;margin:0}
+.btn{background:var(--green);color:var(--ink);border-radius:8px;padding:9px 12px;font-size:12px;font-weight:650}
+.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:#f2f2f2;color:#333}
+.muted{color:var(--muted)}
+.match{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0;margin:0}
+.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:12px}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
 .team{text-align:center;font-size:13px;font-weight:600;min-width:0}
 .team .badge{margin:0 auto 7px}
-.badge{width:34px;height:34px;border-radius:9px;background:#f3f3f3;display:grid;place-items:center;font-weight:700;font-size:11px}
+.badge{width:34px;height:34px;border-radius:50%;background:#f5f5f7;display:grid;place-items:center;font-weight:650;font-size:11px}
 .score{font-size:23px;font-weight:700;letter-spacing:-.5px}
-.matchactions{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.matchactions button{padding:7px 10px;border-radius:7px;font-size:11px;font-weight:600;background:#f3f3f3;color:#333}
-.matchactions button.primary{background:var(--green);color:#171717}
+.matchactions{display:flex;gap:7px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+.matchactions button{padding:7px 10px;border-radius:7px;font-size:11px;font-weight:600;background:#f5f5f7;color:#333}
+.matchactions button.primary{background:var(--green);color:var(--ink)}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field.full{grid-column:1/-1}
-.field label{font-size:11px;color:var(--secondary);font-weight:600}
-.field input,.field select{width:100%;padding:11px;border:1px solid #dedede;border-radius:8px;background:#fff;outline:none;font-size:14px}
-.field input:focus,.field select:focus{border-color:#9bbd00}
+.field label{font-size:11px;color:var(--muted);font-weight:600}
+.field input,.field select{width:100%;padding:11px;border:1px solid #d2d2d7;border-radius:8px;background:#fff;outline:none;font-size:14px}
+.field input:focus,.field select:focus{border-color:#8aa900}
 .actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
-.empty{text-align:center;padding:28px 10px;color:var(--secondary);font-size:13px}
-.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
 .row:last-child{border-bottom:0}
-.row b{font-size:13px}.row small{display:block;color:var(--secondary);font-size:11px;margin-top:3px}
-.rank{font-weight:700;color:#777;width:22px}
+.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
-th{text-align:left;color:var(--secondary);font-size:10px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}
+th{text-align:left;color:var(--muted);font-size:10px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}
 td{padding:11px 10px;border-bottom:1px solid var(--line)}
 td:first-child{font-weight:600}
 .hidden{display:none!important}
-.notice{background:#f6f8ed;border-radius:8px;padding:10px;font-size:12px;color:#59652e;margin-bottom:12px}
+.notice{background:#f5f5f7;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-bottom:12px}
 .modalback{position:fixed;inset:0;background:#0005;display:grid;place-items:end center;padding:12px;z-index:10}
 .modal{background:#fff;border-radius:16px;padding:18px;width:min(100%,540px);max-height:90vh;overflow:auto;box-shadow:0 12px 50px #0002}
 .modal h2{margin:0 0 15px;font-size:18px;letter-spacing:-.4px}
 .close{float:right;background:#f2f2f2;border-radius:7px;padding:7px 10px;color:#444}
 .eventrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
-.foot{text-align:center;color:#aaa;font-size:10px;padding:18px}
-@media(min-width:700px){.matchlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.matchlist .match{margin:0}.contentgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.modalback{place-items:center}}
-@media(max-width:500px){.wrap{padding:20px 15px}.top{padding:11px 15px}.grid{gap:23px}.stat{min-width:0}.stat strong{font-size:21px}.welcome h1{font-size:25px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs button{padding:9px 11px}}
+.foot{text-align:center;color:#aaa;font-size:10px;padding:20px 0}
+@media(min-width:700px){.matchlist{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.matchlist .match{margin:0}.modalback{place-items:center}}
+@media(max-width:500px){.wrap{padding:18px 15px}.top{padding:10px 15px}.grid{gap:22px}.stat{min-width:0}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs{gap:17px}}
 </style></head><body>
-<header class="top"><div class="brand"><svg class="crest" viewBox="0 0 100 100" role="img" aria-label="MIFA"><path fill="#171717" d="M9 18 30 23 24 8 47 16 58 7 72 17 94 12 79 35 86 46 72 54 70 82 51 98 31 82 29 55 14 47 23 34Z"/><path fill="#c8ff00" d="m28 26 12 4-3-11 13 8 8-9 8 9 14-4-10 17 5 7-12 5-2 26-10 11-10-12-1-25-13-6 5-8Z"/><path fill="#171717" d="m38 31 10 7-2 31 7 11 7-12 1-31 9-7-3 39-14 23-15-23Z"/><path fill="#171717" d="M27 29 41 44 37 50 24 39ZM73 29 60 44 64 50 77 39Z"/></svg><div><b>MIFA</b><span>ОНЛАЙН ТАБЛИЦА</span></div><span class="adminbadge" id="adminState">ПУБЛИЧНЫЙ РЕЖИМ</span></div></header>
-<main class="wrap"><div class="welcome"><h1>MIFA</h1><span class="pill" id="seasonLabel">2026</span></div>
+<header class="top"><div class="brand"><svg class="crest" viewBox="0 0 100 100" role="img" aria-label="MIFA"><path fill="#171717" d="M9 18 30 23 24 8 47 16 58 7 72 17 94 12 79 35 86 46 72 54 70 82 51 98 31 82 29 55 14 47 23 34Z"/><path fill="#c8ff00" d="m28 26 12 4-3-11 13 8 8-9 8 9 14-4-10 17 5 7-12 5-2 26-10 11-10-12-1-25-13-6 5-8Z"/><path fill="#171717" d="m38 31 10 7-2 31 7 11 7-12 1-31 9-7-3 39-14 23-15-23Z"/><path fill="#171717" d="M27 29 41 44 37 50 24 39ZM73 29 60 44 64 50 77 39Z"/></svg><div><b>MIFA</b><span>ОНЛАЙН ТАБЛИЦА</span></div><span class="adminbadge" id="adminState">MIFA</span><span class="season" id="seasonLabel">2026</span></div></header>
+<main class="wrap">
 <nav class="tabs" id="tabs"><button class="active" data-tab="matches">Матчи</button><button data-tab="table">Таблица</button><button data-tab="clubs">Клубы</button><button data-tab="stats">Статистика</button><button data-tab="admin">Управление</button></nav>
 <section id="matches"><div class="grid"><div class="stat"><small>Сыграно матчей</small><strong id="played">0</strong></div><div class="stat"><small>Клубов</small><strong id="clubCount">0</strong></div><div class="stat"><small>Голов</small><strong id="goalCount">0</strong></div></div><div class="panel"><div class="panelhead"><h2>Матчи</h2><button class="btn hidden" id="addMatchButton" onclick="openMatchForm()">Добавить матч</button></div><div id="matchList" class="matchlist"></div></div></section>
 <section id="table" class="hidden"><div class="panel"><div class="panelhead"><h2>Турнирная таблица</h2><select id="tableComp" onchange="renderTable()" style="border:1px solid #e9ebdf;border-radius:9px;padding:8px;max-width:48%"></select></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Клуб</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>З-П</th><th>О</th></tr></thead><tbody id="tableBody"></tbody></table></div></div></section>
 <section id="clubs" class="hidden"><div class="panel"><div class="panelhead"><h2>Клубы MIFA</h2><button class="btn hidden" id="addTeamButton" onclick="openTeamForm()">Добавить клуб</button></div><div id="clubList"></div></div></section>
 <section id="stats" class="hidden"><div class="panel"><div class="panelhead"><h2>Статистика игроков</h2><span class="muted" style="font-size:11px">По событиям матчей</span></div><div class="tablewrap"><table><thead><tr><th>Игрок</th><th>Клуб</th><th>Г</th><th>П</th><th>ЖК</th><th>КК</th></tr></thead><tbody id="playerStats"></tbody></table></div></div><div class="panel"><div class="panelhead"><h2>Статистика клубов</h2></div><div id="teamStats"></div></div></section>
 <section id="admin" class="hidden"><div class="panel"><div class="panelhead"><h2>Панель управления</h2><span id="authBadge" class="muted">Не авторизован</span></div><div class="notice">Изменять данные могут только администраторы. Введите ключ доступа, чтобы открыть формы управления.</div><div class="formgrid"><div class="field full"><label>Ключ администратора</label><input id="adminKey" type="password" placeholder="Ключ доступа"></div></div><div class="actions"><button class="btn dark" onclick="login()">Войти</button><button class="btn ghost" onclick="logout()">Выйти</button></div></div><div id="adminTools" class="hidden"><div class="panel"><div class="panelhead"><h2>Создать соревнование</h2></div><div class="formgrid"><div class="field"><label>Название</label><input id="compName" placeholder="MIFA Premier League"></div><div class="field"><label>Сезон</label><input id="compSeason" placeholder="2026"></div></div><div class="actions"><button class="btn" onclick="createComp()">Создать соревнование</button></div></div><div class="panel"><div class="panelhead"><h2>Добавить клуб</h2></div><div class="formgrid"><div class="field"><label>Название клуба</label><input id="teamName" placeholder="Название"></div><div class="field"><label>Аббревиатура</label><input id="teamShort" placeholder="MFC"></div></div><div class="actions"><button class="btn" onclick="createTeam()">Добавить клуб</button></div></div><div class="panel"><div class="panelhead"><h2>Добавить игрока</h2></div><div class="formgrid"><div class="field"><label>Игрок</label><input id="playerName" placeholder="Имя игрока"></div><div class="field"><label>Клуб</label><select id="playerTeam"></select></div><div class="field"><label>Номер</label><input id="playerNumber" type="number" placeholder="10"></div><div class="field"><label>Позиция</label><select id="playerPosition"><option>GK</option><option>FIXO</option><option>ALA</option><option>PIVO</option></select></div></div><div class="actions"><button class="btn" onclick="createPlayer()">Добавить игрока</button></div></div></div></section>
-<div class="foot">MIFA — ОНЛАЙН ТАБЛИЦА · ОФИЦИАЛЬНАЯ СИСТЕМА УЧЁТА</div></main><div id="modalRoot"></div>
+<div class="foot">MIFA · 2026</div></main><div id="modalRoot"></div>
 <script>
 let DATA={competitions:[],teams:[],players:[],matches:[],events:[],playerStats:[],teamStats:[]},KEY=localStorage.getItem('mifa_admin')||'',IS_ADMIN=false;
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
