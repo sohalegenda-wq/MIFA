@@ -1,4 +1,4 @@
-const HTML = String.raw\`<!doctype html>
+const HTML = String.raw`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c8ff00"><title>MIFA — Онлайн таблица</title>
 <style>
 :root{--lime:#c8ff00;--ink:#171717;--muted:#777;--line:#e9ebdf;--bg:#f7f8f3;--white:#fff}
@@ -45,7 +45,7 @@ async function createTeam(){try{await api('teams','POST',{name:$('teamName').val
 async function createPlayer(){try{await api('players','POST',{name:$('playerName').value,team_id:+$('playerTeam').value,number:+$('playerNumber').value,position:$('playerPosition').value});$('playerName').value='';await load();toast('Игрок добавлен')}catch(e){toast(e.message)}}
 function login(){KEY=$('adminKey').value.trim();localStorage.setItem('mifa_admin',KEY);load()}function logout(){KEY='';localStorage.removeItem('mifa_admin');$('adminKey').value='';render()}
 load();
-</script></body></html>\`;
+</script></body></html>`;
 const json = (data, status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type, X-Admin-Key','Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS'}});
 export default {async fetch(req,env){const url=new URL(req.url),p=url.pathname.replace(/^\\/api\\/?/,''),method=req.method;if(method==='OPTIONS')return new Response(null,{headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type, X-Admin-Key','Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS'}});if(!url.pathname.startsWith('/api/'))return new Response(HTML,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});const admin=()=>req.headers.get('X-Admin-Key')===env.ADMIN_KEY&&!!env.ADMIN_KEY;const body=()=>req.json();const db=env.DB;try{
 if(method==='GET'&&p==='data'){const [competitions,teams,players,matches,events,playerStats,teamStats]=await Promise.all([
